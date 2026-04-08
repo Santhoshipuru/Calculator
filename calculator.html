@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Calculator Box */
+.calculator {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 15px;
+    width: 280px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Display */
+input {
+    width: 100%;
+    height: 60px;
+    margin-bottom: 15px;
+    text-align: right;
+    font-size: 24px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Buttons */
+button {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transition: 0.2s;
+}
+
+/* Hover effect */
+button:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.4);
+}
+
+/* Operator buttons */
+button:nth-child(4n) {
+    background: #ff9f43;
+}
+
+/* Equal button */
+.equal {
+    background: #00c853;
+    grid-column: span 2;
+}
+
+/* Clear button */
+.clear {
+    background: #ff5252;
+    grid-column: span 2;
+}
+</style>
+
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly placeholder="0">
+
+    <div class="buttons">
+        <button onclick="displayValue('7')">7</button>
+        <button onclick="displayValue('8')">8</button>
+        <button onclick="displayValue('9')">9</button>
+        <button onclick="displayValue('/')">÷</button>
+
+        <button onclick="displayValue('4')">4</button>
+        <button onclick="displayValue('5')">5</button>
+        <button onclick="displayValue('6')">6</button>
+        <button onclick="displayValue('*')">×</button>
+
+        <button onclick="displayValue('1')">1</button>
+        <button onclick="displayValue('2')">2</button>
+        <button onclick="displayValue('3')">3</button>
+        <button onclick="displayValue('-')">−</button>
+
+        <button onclick="displayValue('0')">0</button>
+        <button onclick="displayValue('+')">+</button>
+
+        <button onclick="calculate()" class="equal">=</button>
+        <button onclick="clearInput()" class="clear">Clear</button>
+    </div>
+</div>
+
+<script src="calculator.js"></script>
+
+</body>
+</html>
